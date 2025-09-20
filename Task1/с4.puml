@@ -1,0 +1,47 @@
+@startuml
+!include <C4/C4>
+!include <C4/C4_Container>
+
+Person(medUser, "Мед. сотрудник")
+Person(businessUser, "Бизнес пользователь")
+Person(mlUser, "ML специалист")
+Person(analyst, "Аналитик")
+
+System_Boundary("core", "Future 2.0") {
+    Container(FinTech, "Finance Service", "", "Финтех сервисы")
+    Container(Pharma, "Pharma Service",  "", "Сервисы фармацевтики")
+    Container(Med, "Medication Service",  "", "Сервисы работы с медицинскими данными")
+    Container(AI, "AI Service")
+    Container(Portal, "Портал самообслуживания")
+    Container(Kafka, "Брокер сообщений")
+    Container(ETL, "ETL")
+    Container(Integration, "Сервис интеграций")
+    Container(Gateway, "API Gateway")
+    Container(DWH, "Старая система DWH")
+}
+
+Rel(medUser, Gateway, "")
+Rel(businessUser, Gateway, "")
+Rel(mlUser, Gateway, "")
+Rel(analyst, Gateway, "")
+
+Rel(Gateway, FinTech, "")
+Rel(Gateway, Pharma, "")
+Rel(Gateway, Med, "")
+Rel(Gateway, Portal, "")
+Rel(Gateway, AI, "")
+
+Rel(FinTech, Kafka, "")
+Rel(Med, Kafka, "")
+Rel(Pharma, Kafka, "")
+
+Rel(Kafka, Integration, "")
+
+Rel(Portal, ETL, "")
+Rel(Integration, ETL, "")
+Rel(AI, ETL, "")
+
+
+Rel(Integration, DWH, "")
+
+@enduml
