@@ -14,10 +14,12 @@ System_Boundary("core", "Future 2.0") {
     Container(AI, "AI Service")
     Container(Portal, "Портал самообслуживания")
     Container(Kafka, "Брокер сообщений")
-    Container(ETL, "ETL")
+    Container(ETL, "ETL", "Airflow")
     Container(Integration, "Сервис интеграций")
-    Container(Gateway, "API Gateway")
+    Container(Gateway, "API Gateway", "", "Единая точка входа для АПИ")
     Container(DWH, "Старая система DWH")
+    Container(ModernDWH, "Modern DWH", "Snowflake")
+    
 }
 
 Rel(medUser, Gateway, "")
@@ -37,11 +39,13 @@ Rel(Pharma, Kafka, "")
 
 Rel(Kafka, Integration, "")
 
-Rel(Portal, ETL, "")
-Rel(Integration, ETL, "")
-Rel(AI, ETL, "")
+Rel(Integration, ETL, "Передача данных, а также ФЛК")
 
 
-Rel(Integration, DWH, "")
+Rel(Integration, DWH, "Получение данных для передачи в новое хранилице")
+
+Rel(AI, ModernDWH, "Получние даных для работы с ИИ")
+Rel(Portal, ModernDWH, "Запрос данных через витрины")
+Rel(ETL, ModernDWH, "Передача обработанных данных")
 
 @enduml

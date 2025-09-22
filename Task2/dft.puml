@@ -7,14 +7,18 @@ System_Boundary("core", "Future 2.0") {
     Container(Pharma, "Pharma Service",  "", "Сервисы фармацевтики")
     Container(Med, "Medication Service",  "", "Сервисы работы с медицинскими данными")
     Container(AI, "AI Service")
+    Container(Integration, "Интеграционный сервис")
+    Container(Data, "Платформа данных")
 }
 
-Rel(FinTech, Med, "Информация об успешной оплате")
-Rel(FinTech, Pharma, "Информация о закупках")
+
+Rel(FinTech, Integration, "Информация об успешной оплате")
+Rel(Pharma, Integration, "Информация о закупках")
+Rel(Med, Integration, "Мед данные")
+
+Rel(Integration, Data, "Передача данных для дальнейшей обработки и анализа")
 
 
-Rel(FinTech, AI, "Данные для настройки ИИ")
-Rel(Pharma, AI, "Данные для настройки ИИ")
-Rel(Med, AI, "Данные для настройки ИИ")
+Rel(Data, AI, "Данные для настройки ИИ")
 
 @enduml
