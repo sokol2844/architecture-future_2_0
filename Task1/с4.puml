@@ -19,6 +19,7 @@ System_Boundary("core", "Future 2.0") {
     Container(Gateway, "API Gateway", "", "Единая точка входа для АПИ")
     Container(DWH, "Старая система DWH")
     Container(ModernDWH, "Modern DWH", "Snowflake")
+    Container(Camel, "Интеграционная шина", "Apache Camel")
     
 }
 
@@ -37,9 +38,12 @@ Rel(FinTech, Kafka, "")
 Rel(Med, Kafka, "")
 Rel(Pharma, Kafka, "")
 
-Rel(Kafka, Integration, "")
 
-Rel(Integration, ETL, "Передача данных, а также ФЛК")
+Rel(Kafka, Camel, "")
+
+Rel(Camel, Integration, "")
+
+Rel(Integration, ETL, "Передача данных")
 
 
 Rel(Integration, DWH, "Получение данных для передачи в новое хранилице")
