@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4>
+!include <C4/C4_Container>
+
+System_Boundary("core", "Future 2.0") {
+    Container(FinTech, "Finance Service", "", "Финтех сервисы")
+    Container(Pharma, "Pharma Service",  "", "Сервисы фармацевтики")
+    Container(Med, "Medication Service",  "", "Сервисы работы с медицинскими данными")
+    Container(AI, "AI Service")
+    Container(Integration, "Интеграционный сервис")
+    Container(Data, "Платформа данных")
+}
+
+
+Rel(FinTech, Integration, "Информация об успешной оплате")
+Rel(Pharma, Integration, "Информация о закупках")
+Rel(Med, Integration, "Мед данные")
+
+Rel(Integration, Data, "Передача данных для дальнейшей обработки и анализа")
+
+
+Rel(Data, AI, "Данные для настройки ИИ")
+
+@enduml

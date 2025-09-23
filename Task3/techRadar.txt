@@ -1,0 +1,19 @@
+Технический радар: 
+
+Adopt: 
+- Python
+- Golang 
+- Java
+- Power BI
+
+Trial:
+- Airflow
+- Kafka
+
+Assess:
+- Kubernetes
+
+Hold:
+- Microsoft SQL Server 2008
+- Apache Camel
+- Power Builder
